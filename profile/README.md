@@ -6,11 +6,11 @@ BioMedCloud is a web-based cloud computing framework for biomedical image analys
 
 | Repository | Purpose |
 | --- | --- |
-| [`BioMedCloud-frontend`](https://github.com/BioMedCloud/BioMedCloud-frontend) | Website, including a 2D/3D viewer of the results |
-| [`BioMedCloud-backend`](https://github.com/BioMedCloud/BioMedCloud-backend) | API server: accounts, files, parameters and tasks |
-| [`BioMedCloud-lambda-infra`](https://github.com/BioMedCloud/BioMedCloud-lambda-infra) | AWS Lambda functions that submit and manage jobs, and select their resources |
-| [`BioMedCloud-batch-infra`](https://github.com/BioMedCloud/BioMedCloud-batch-infra) | AWS Batch compute environments, job queues and job definitions |
-| [`BioMedCloud-batch`](https://github.com/BioMedCloud/BioMedCloud-batch) | Docker images that run the algorithms on AWS Batch |
+| [`frontend`](https://github.com/BioMedCloud/frontend) | Website, including a 2D/3D viewer of the results |
+| [`backend`](https://github.com/BioMedCloud/backend) | API server: accounts, files, parameters and tasks |
+| [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra) | AWS Lambda functions that submit and manage jobs, and select their resources |
+| [`batch-infra`](https://github.com/BioMedCloud/batch-infra) | AWS Batch compute environments, job queues and job definitions |
+| [`batch`](https://github.com/BioMedCloud/batch) | Docker images that run the algorithms on AWS Batch |
 
 A task goes from the website to the backend, then to a Lambda function that submits a job to AWS Batch. The container runs the algorithm and saves the results to Amazon S3.
 
@@ -18,11 +18,11 @@ The code of the two integrated algorithms, 2D Gaussian localization and INSPR Bi
 
 ## Deployment order
 
-1. `BioMedCloud-batch`: build the images and push them to Amazon ECR.
-2. `BioMedCloud-batch-infra`: deploy the queues and job definitions.
-3. `BioMedCloud-lambda-infra`: deploy the Lambda functions.
-4. `BioMedCloud-backend`: set the environment variables and start the server.
-5. `BioMedCloud-frontend`: build the website and serve it over HTTPS.
+1. `batch`: build the images and push them to Amazon ECR.
+2. `batch-infra`: deploy the queues and job definitions.
+3. `lambda-infra`: deploy the Lambda functions.
+4. `backend`: set the environment variables and start the server.
+5. `frontend`: build the website and serve it over HTTPS.
 
 The README of each repository has the details.
 
